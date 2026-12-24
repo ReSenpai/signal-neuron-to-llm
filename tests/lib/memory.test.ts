@@ -19,7 +19,7 @@ describe('память модели и KV-кэша', () => {
     expect(bitsToBytes(4)).toBe(0.5);
     expect(weightMemoryGB(7e9, 16)).toBe(14);
     expect(weightMemoryGB(7e9, 4)).toBe(3.5);
-    expect(weightMemoryGB(671e9, 8)).toBeCloseTo(536.8, 6);
+    expect(weightMemoryGB(671e9, 8)).toBeCloseTo(671, 6);
   });
 
   it('считает KV-кэш на токен для GQA-конфигурации Llama 3 8B', () => {
@@ -34,4 +34,3 @@ describe('память модели и KV-кэша', () => {
     );
   });
 });
-

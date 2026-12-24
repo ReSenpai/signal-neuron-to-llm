@@ -7,6 +7,13 @@ import {
   softmaxWithTemperature,
 } from '../../src/lib/sampling';
 
+function expectCloseArray(actual: number[], expected: number[], digits = 9) {
+  expect(actual).toHaveLength(expected.length);
+  actual.forEach((value, index) => {
+    expect(value).toBeCloseTo(expected[index], digits);
+  });
+}
+
 describe('вероятности следующего токена', () => {
   it('softmax превращает логиты в распределение', () => {
     const probs = softmaxWithTemperature([2, 1, 0], 1);
@@ -36,10 +43,12 @@ describe('вероятности следующего токена', () => {
 
   it('top-p отрезает хвост по накопленной вероятности', () => {
     const base = [0.5, 0.3, 0.15, 0.05];
-    expect(filterTopP(base, 0.5)).toEqual([1, 0, 0, 0]);
-    expect(filterTopP(base, 0.8)).toEqual([0.625, 0.375, 0, 0]);
-    expect(filterTopP(base, 0.95)).toEqual([0.5263157895, 0.3157894737, 0.1578947368, 0]);
-    expect(filterTopP(base, 1)).toEqual(base);
+    expectCloseArray(filterTopP(base, 0.5), [1, 0, 0, 0]);
+    expectCloseArray(filterTopP(base, 0.8), [0.625, 0.375, 0, 0]);
+    expectCloseArray(filterTopP(base, 0.95), [
+      0.5263157895, 0.3157894737, 0.1578947368, 0,
+    ]);
+    expectCloseArray(filterTopP(base, 1), base);
   });
 
   it('комбинирует температуру, top-k и top-p', () => {
@@ -51,9 +60,7 @@ describe('вероятности следующего токена', () => {
     expect(dist).toHaveLength(4);
     expect(dist[3]).toBe(0);
     expect(dist.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
-    expect(dist.slice(0, 3)).toEqual(
-      softmaxWithTemperature([2, 1, 0], 1),
-    );
+    expectCloseArray(dist.slice(0, 3), softmaxWithTemperature([2, 1, 0], 1));
   });
 
   it('сэмплирует по интервалам и корректно обрабатывает край rng = 1', () => {
@@ -66,4 +73,3 @@ describe('вероятности следующего токена', () => {
     expect(sampleIndex(probs, () => 1)).toBe(2);
   });
 });
-
