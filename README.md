@@ -127,6 +127,7 @@ npm run verify:browser
 - `07-scenes-red.txt` → `08-scenes-green.txt` — интеграция всех сцен (77 тестов);
 - `09-build.txt` — production-сборка;
 - `13-browser-verify.txt` — сквозная проверка в Chrome: 1440×900, 1366×768, 768×1024 и 390×844.
+- `16-pages-live-verify.txt` — та же сквозная проверка, выполненная в Chrome уже на опубликованном GitHub Pages: 0 ошибок консоли.
 
 Что проверяет браузерный сценарий:
 
