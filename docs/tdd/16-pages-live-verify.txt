@@ -4,8 +4,9 @@
 
 {
   "checked": {
+    "theme": "тёмная тема по умолчанию; переключение на светлую, сохранение после reload и возврат",
     "desktop": "1440×900: 16 сцен, все ключевые взаимодействия, обзор, глоссарий, источники",
-    "mobile": "390×844: 16 сцен, панели, сенсорные взаимодействия и модальные окна",
+    "mobile": "390×844: 16 сцен, панели, сенсорные взаимодействия, тема и модальные окна",
     "tablet": "768×1024: 16 сцен без горизонтального переполнения",
     "laptop": "1366×768: 16 сцен без горизонтального переполнения"
   },
@@ -13,345 +14,409 @@
     "start": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "neuron": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "learning": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "tokens": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "embeddings": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "attention": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "transformer": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "sampling": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "training": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "scale": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "inference": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "context": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "caching": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "harness": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "anatomy": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     },
     "takeaways": {
       "vertical": 0,
       "panelOverflowX": 0,
-      "docOverflowX": 0
+      "docOverflowX": 0,
+      "topbarOverflowX": 0
     }
   },
   "mobileFit": {
     "start": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 154,
+      "topbarOverflowX": 0,
+      "vertical": 155,
       "scrollContainers": []
     },
     "neuron": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 488,
+      "topbarOverflowX": 0,
+      "vertical": 490,
       "scrollContainers": []
     },
     "learning": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 612,
+      "topbarOverflowX": 0,
+      "vertical": 614,
       "scrollContainers": []
     },
     "tokens": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 372,
+      "topbarOverflowX": 0,
+      "vertical": 374,
       "scrollContainers": []
     },
     "embeddings": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 435,
+      "topbarOverflowX": 0,
+      "vertical": 437,
       "scrollContainers": []
     },
     "attention": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 300,
+      "topbarOverflowX": 0,
+      "vertical": 302,
       "scrollContainers": []
     },
     "transformer": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 470,
+      "topbarOverflowX": 0,
+      "vertical": 472,
       "scrollContainers": []
     },
     "sampling": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 515,
+      "topbarOverflowX": 0,
+      "vertical": 517,
       "scrollContainers": []
     },
     "training": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 402,
+      "topbarOverflowX": 0,
+      "vertical": 404,
       "scrollContainers": []
     },
     "scale": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 446,
+      "topbarOverflowX": 0,
+      "vertical": 448,
       "scrollContainers": []
     },
     "inference": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 633,
+      "topbarOverflowX": 0,
+      "vertical": 635,
       "scrollContainers": []
     },
     "context": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 655,
+      "topbarOverflowX": 0,
+      "vertical": 657,
       "scrollContainers": []
     },
     "caching": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 577,
+      "topbarOverflowX": 0,
+      "vertical": 579,
       "scrollContainers": []
     },
     "harness": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 485,
+      "topbarOverflowX": 0,
+      "vertical": 487,
       "scrollContainers": []
     },
     "anatomy": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 273,
+      "topbarOverflowX": 0,
+      "vertical": 275,
       "scrollContainers": []
     },
     "takeaways": {
       "panelOverflowX": 0,
       "docOverflowX": 0,
-      "vertical": 114,
+      "topbarOverflowX": 0,
+      "vertical": 116,
       "scrollContainers": []
     }
   },
   "viewportChecks": {
     "tablet-768": {
       "start": {
-        "vertical": 175,
+        "vertical": 176,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "neuron": {
-        "vertical": 202,
+        "vertical": 203,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "learning": {
-        "vertical": 107,
+        "vertical": 109,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "tokens": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "embeddings": {
-        "vertical": 209,
+        "vertical": 211,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "attention": {
-        "vertical": 51,
+        "vertical": 53,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "transformer": {
-        "vertical": 169,
+        "vertical": 171,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "sampling": {
-        "vertical": 70,
+        "vertical": 72,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "training": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "scale": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "inference": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "context": {
-        "vertical": 133,
+        "vertical": 135,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "caching": {
-        "vertical": 63,
+        "vertical": 65,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "harness": {
-        "vertical": 10,
+        "vertical": 12,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "anatomy": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "takeaways": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       }
     },
     "laptop-1366": {
       "start": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "neuron": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "learning": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "tokens": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "embeddings": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "attention": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "transformer": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "sampling": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "training": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "scale": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "inference": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "context": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "caching": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "harness": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "anatomy": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       },
       "takeaways": {
         "vertical": 0,
         "panelOverflowX": 0,
-        "docOverflowX": 0
+        "docOverflowX": 0,
+        "topbarOverflowX": 0
       }
     }
   },
