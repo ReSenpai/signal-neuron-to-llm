@@ -28,9 +28,11 @@ export function RangeControl({
   const shown = display ?? formatNumber(value, 2);
   const progress = max === min ? 0 : ((value - min) / (max - min)) * 100;
   return (
-    <label className="range-control" htmlFor={id} data-tone={tone}>
+    <div className="range-control" data-tone={tone}>
       <span className="range-head">
-        <span className="range-label">{label}</span>
+        <label className="range-label" htmlFor={id}>
+          {label}
+        </label>
         <output className="range-value" htmlFor={id}>
           {shown}
         </output>
@@ -48,6 +50,6 @@ export function RangeControl({
         style={{ '--range-progress': `${progress}%` } as CSSProperties}
         onChange={(event) => onChange(Number(event.target.value))}
       />
-    </label>
+    </div>
   );
 }

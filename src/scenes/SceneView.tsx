@@ -1,69 +1,44 @@
-import type { SceneId, SceneMeta } from '../content/scenes';
+import type { ComponentType } from 'react';
+import type { SceneId } from '../content/scenes';
+import AnatomyScene from './AnatomyScene';
+import AttentionScene from './AttentionScene';
+import CachingScene from './CachingScene';
+import ContextScene from './ContextScene';
+import EmbeddingsScene from './EmbeddingsScene';
+import HarnessScene from './HarnessScene';
+import InferenceScene from './InferenceScene';
+import LearningScene from './LearningScene';
+import NeuronScene from './NeuronScene';
+import SamplingScene from './SamplingScene';
+import ScaleScene from './ScaleScene';
+import StartScene from './StartScene';
+import TakeawaysScene from './TakeawaysScene';
+import TokensScene from './TokensScene';
+import TrainingScene from './TrainingScene';
+import TransformerScene from './TransformerScene';
+import type { SceneProps } from './types';
 
-export interface SceneProps {
-  scene: SceneMeta;
-  onNavigate: (id: SceneId) => void;
-}
+const SCENE_COMPONENTS: Record<SceneId, ComponentType<SceneProps>> = {
+  start: StartScene,
+  neuron: NeuronScene,
+  learning: LearningScene,
+  tokens: TokensScene,
+  embeddings: EmbeddingsScene,
+  attention: AttentionScene,
+  transformer: TransformerScene,
+  sampling: SamplingScene,
+  training: TrainingScene,
+  scale: ScaleScene,
+  inference: InferenceScene,
+  context: ContextScene,
+  caching: CachingScene,
+  harness: HarnessScene,
+  anatomy: AnatomyScene,
+  takeaways: TakeawaysScene,
+};
 
-/**
- * Временный рендерер для TDD-цикла навигации.
- * На следующем цикле каждая сцена получит собственный интерактивный компонент.
- */
-export function SceneView({ scene, onNavigate }: SceneProps) {
-  if (scene.id === 'start') {
-    return (
-      <article className="scene scene--placeholder">
-        <div className="scene-copy">
-          <p className="eyebrow">Интерактивная презентация</p>
-          <h1>От одного нейрона до LLM</h1>
-          <p className="scene-lead">{scene.summary}</p>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => onNavigate('neuron')}
-          >
-            Начать с нуля <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </article>
-    );
-  }
-
-  if (scene.id === 'neuron') {
-    return (
-      <article className="scene scene--placeholder">
-        <div className="scene-copy">
-          <p className="eyebrow">
-            Сцена {scene.number} · Кирпичи
-          </p>
-          <h1>{scene.title}</h1>
-          <p className="scene-lead">{scene.summary}</p>
-          <label className="range-row">
-            <span>вход x₁</span>
-            <input
-              type="range"
-              min="-2"
-              max="2"
-              step="0.1"
-              defaultValue="0.4"
-              aria-label="вход x₁"
-            />
-          </label>
-        </div>
-      </article>
-    );
-  }
-
-  return (
-    <article className="scene scene--placeholder">
-      <div className="scene-copy">
-        <p className="eyebrow">
-          Сцена {scene.number} · {scene.navTitle}
-        </p>
-        <h1>{scene.title}</h1>
-        <p className="scene-lead">{scene.summary}</p>
-      </div>
-    </article>
-  );
+export function SceneView(props: SceneProps) {
+  const SceneComponent = SCENE_COMPONENTS[props.scene.id];
+  return <SceneComponent {...props} />;
 }
 

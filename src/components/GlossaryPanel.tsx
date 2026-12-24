@@ -12,14 +12,19 @@ type TabId = 'terms' | 'sources';
 interface GlossaryPanelProps {
   onClose: () => void;
   onNavigate: (id: SceneId) => void;
+  initialTab?: TabId;
 }
 
 function normalize(value: string): string {
   return value.trim().toLocaleLowerCase('ru-RU').replaceAll('ё', 'е');
 }
 
-export function GlossaryPanel({ onClose, onNavigate }: GlossaryPanelProps) {
-  const [tab, setTab] = useState<TabId>('terms');
+export function GlossaryPanel({
+  onClose,
+  onNavigate,
+  initialTab = 'terms',
+}: GlossaryPanelProps) {
+  const [tab, setTab] = useState<TabId>(initialTab);
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -218,4 +223,3 @@ function SearchIcon() {
     </svg>
   );
 }
-

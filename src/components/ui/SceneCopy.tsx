@@ -66,6 +66,29 @@ export function HonestyNote({ children }: { children: ReactNode }) {
   );
 }
 
+interface ScenePointsProps {
+  items: { title?: string; text: ReactNode }[];
+}
+
+/** Короткие тезисы сцены: один абзац = одна мысль. */
+export function ScenePoints({ items }: ScenePointsProps) {
+  return (
+    <ul className="scene-points">
+      {items.map((item, index) => (
+        <li key={item.title ?? index}>
+          <span className="point-number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <p>
+            {item.title && <strong>{item.title} </strong>}
+            {item.text}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function BoltIcon() {
   return (
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">

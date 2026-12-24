@@ -14,7 +14,10 @@ import {
 } from './content/scenes';
 import { SceneView } from './scenes/SceneView';
 
-type Overlay = 'overview' | 'glossary' | null;
+type Overlay =
+  | { kind: 'overview' }
+  | { kind: 'glossary'; tab: 'terms' | 'sources' }
+  | null;
 
 export default function App() {
   const [index, setIndex] = useState(() => parseSceneHash(window.location.hash));
@@ -91,10 +94,10 @@ export default function App() {
         goTo(SCENE_COUNT - 1);
       } else if (event.key.toLowerCase() === 'g' || event.key.toLowerCase() === 'п') {
         event.preventDefault();
-        setOverlay('overview');
+        setOverlay({ kind: 'overview' });
       } else if (event.key === '?') {
         event.preventDefault();
-        setOverlay('glossary');
+        setOverlay({ kind: 'glossary', tab: 'terms' });
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -135,7 +138,7 @@ export default function App() {
             <button
               type="button"
               className="topbar-button"
-              onClick={() => setOverlay('overview')}
+              onClick={() => setOverlay({ kind: 'overview' })}
             >
               <GridIcon />
               <span>Все сцены</span>
@@ -143,7 +146,7 @@ export default function App() {
             <button
               type="button"
               className="topbar-button"
-              onClick={() => setOverlay('glossary')}
+              onClick={() => setOverlay({ kind: 'glossary', tab: 'terms' })}
             >
               <BookIcon />
               <span>Шпаргалка</span>
@@ -162,7 +165,13 @@ export default function App() {
 
       <main id="main-content" className="deck" tabIndex={-1}>
         <div className="scene-scroll" ref={scrollRef} key={scene.id}>
-          <SceneView scene={scene} onNavigate={goToId} />
+          <SceneView
+            scene={scene}
+            onNavigate={goToId}
+            onOpenGlossary={(tab = 'terms') =>
+              setOverlay({ kind: 'glossary', tab })
+            }
+          />
         </div>
       </main>
 
@@ -225,15 +234,19 @@ export default function App() {
         </div>
       </footer>
 
-      {overlay === 'overview' && (
+      {overlay?.kind === 'overview' && (
         <Overview
           currentIndex={index}
           onSelect={goToId}
           onClose={() => setOverlay(null)}
         />
       )}
-      {overlay === 'glossary' && (
-        <GlossaryPanel onNavigate={goToId} onClose={() => setOverlay(null)} />
+      {overlay?.kind === 'glossary' && (
+        <GlossaryPanel
+          initialTab={overlay.tab}
+          onNavigate={goToId}
+          onClose={() => setOverlay(null)}
+        />
       )}
     </div>
   );
