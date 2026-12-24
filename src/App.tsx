@@ -138,6 +138,7 @@ export default function App() {
             <button
               type="button"
               className="topbar-button"
+              aria-label="Все сцены: открыть обзор"
               onClick={() => setOverlay({ kind: 'overview' })}
             >
               <GridIcon />
@@ -146,6 +147,7 @@ export default function App() {
             <button
               type="button"
               className="topbar-button"
+              aria-label="Шпаргалка: термины и источники"
               onClick={() => setOverlay({ kind: 'glossary', tab: 'terms' })}
             >
               <BookIcon />
@@ -157,7 +159,13 @@ export default function App() {
           {SCENES.map((item, itemIndex) => (
             <span
               key={item.id}
-              className={itemIndex <= index ? 'is-past' : undefined}
+              className={
+                itemIndex < index
+                  ? 'is-past'
+                  : itemIndex === index
+                    ? 'is-current'
+                    : undefined
+              }
             />
           ))}
         </div>
