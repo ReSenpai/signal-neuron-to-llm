@@ -19,25 +19,28 @@ export interface Neighbour {
  * чтобы наглядно показать кластеры и векторную аналогию.
  */
 export const EMBEDDING_WORDS: readonly WordVector[] = [
-  { word: 'кот', x: 0.65, y: 0.3, cluster: 'animals' },
-  { word: 'кошка', x: 0.6, y: 0.385, cluster: 'animals' },
-  { word: 'собака', x: 0.47, y: 0.52, cluster: 'animals' },
-  { word: 'щенок', x: 0.38, y: 0.64, cluster: 'animals' },
-  { word: 'тигр', x: 0.28, y: 0.35, cluster: 'animals' },
-  { word: 'король', x: -0.58, y: 0.55, cluster: 'roles' },
-  { word: 'королева', x: -0.5, y: 0.65, cluster: 'roles' },
-  { word: 'мужчина', x: -0.36, y: 0, cluster: 'roles' },
-  { word: 'женщина', x: -0.28, y: 0.1, cluster: 'roles' },
-  { word: 'Париж', x: -0.12, y: -0.66, cluster: 'places' },
-  { word: 'Франция', x: -0.22, y: -0.55, cluster: 'places' },
-  { word: 'Москва', x: 0.08, y: -0.72, cluster: 'places' },
-  { word: 'Россия', x: 0.17, y: -0.63, cluster: 'places' },
-  { word: 'столица', x: 0, y: -0.38, cluster: 'places' },
-  { word: 'город', x: 0.07, y: -0.43, cluster: 'places' },
-  { word: 'быстро', x: 0.74, y: -0.35, cluster: 'motion' },
-  { word: 'медленно', x: 0.64, y: -0.22, cluster: 'motion' },
-  { word: 'бежать', x: 0.84, y: -0.24, cluster: 'motion' },
-  { word: 'идти', x: 0.65, y: -0.45, cluster: 'motion' },
+  // Координаты подобраны так, чтобы подписи не накладывались на карте 600×400,
+  // а аналогии король − мужчина + женщина = королева и
+  // Париж − Франция + Россия = Москва выполнялись точно.
+  { word: 'кот', x: 0.5333, y: 0.5, cluster: 'animals' },
+  { word: 'кошка', x: 0.5667, y: 0.725, cluster: 'animals' },
+  { word: 'собака', x: 0.15, y: 0.46, cluster: 'animals' },
+  { word: 'щенок', x: 0.1, y: 0.26, cluster: 'animals' },
+  { word: 'тигр', x: 0.2167, y: 0.725, cluster: 'animals' },
+  { word: 'король', x: -0.6, y: 0.5, cluster: 'roles' },
+  { word: 'королева', x: -0.6, y: 0.75, cluster: 'roles' },
+  { word: 'мужчина', x: -0.8167, y: 0, cluster: 'roles' },
+  { word: 'женщина', x: -0.8167, y: 0.25, cluster: 'roles' },
+  { word: 'Париж', x: -0.1833, y: -0.71, cluster: 'places' },
+  { word: 'Франция', x: -0.1833, y: -0.475, cluster: 'places' },
+  { word: 'Москва', x: 0.4333, y: -0.685, cluster: 'places' },
+  { word: 'Россия', x: 0.4333, y: -0.45, cluster: 'places' },
+  { word: 'столица', x: 0.0667, y: -0.25, cluster: 'places' },
+  { word: 'город', x: 0.15, y: -0.475, cluster: 'places' },
+  { word: 'быстро', x: 0.7167, y: 0.125, cluster: 'motion' },
+  { word: 'медленно', x: 0.7067, y: -0.11, cluster: 'motion' },
+  { word: 'бежать', x: 0.74, y: -0.345, cluster: 'motion' },
+  { word: 'идти', x: 0.7167, y: -0.58, cluster: 'motion' },
 ];
 
 export function cosineSimilarity(
@@ -85,4 +88,3 @@ export function analogy(a: string, b: string, c: string): Neighbour {
   );
   return candidates[0];
 }
-

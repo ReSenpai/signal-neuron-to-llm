@@ -193,7 +193,7 @@ describe('ContextLab', () => {
     render(<ContextLab />);
     const used = screen.getByLabelText('Занято токенов');
     expect(Number(used.getAttribute('data-value'))).toBe(15450);
-    await user.click(screen.getByRole('button', { name: /8\s*000/ }));
+    await user.click(screen.getByRole('button', { name: /^Окно 8\s*000/ }));
     expect(screen.getByLabelText('Статус контекста')).toHaveTextContent(/не помещается/i);
     await user.click(screen.getByRole('checkbox', { name: /Фрагменты файлов/i }));
     await user.click(screen.getByRole('checkbox', { name: /Результаты тестов/i }));
@@ -211,7 +211,7 @@ describe('CachingLab', () => {
     expect(Number(kv.getAttribute('data-value'))).toBeCloseTo(1.073741824, 4);
     await user.click(screen.getByRole('button', { name: /MHA/i }));
     expect(Number(kv.getAttribute('data-value'))).toBeCloseTo(4.294967296, 4);
-    await user.click(screen.getByRole('button', { name: /^Кэш префикса$/i }));
+    await user.click(screen.getByRole('button', { name: /Кэш префикса/i }));
     const hit = screen.getByLabelText('Совпало токенов префикса');
     expect(Number(hit.getAttribute('data-value'))).toBe(7900);
     await user.click(
