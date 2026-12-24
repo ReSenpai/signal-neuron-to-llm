@@ -12,7 +12,7 @@ export default function CachingScene({ scene }: SceneProps) {
     <article className="scene scene--caching">
       <SceneCopy
         scene={scene}
-        lead="Слово «кэш» скрывает две разные вещи. Одна ускоряет генерацию внутри одного ответа, другая — повторную обработку общего начала запросов."
+        lead="Слово «кэш» скрывает две разные вещи. Одна ускоряет генерацию внутри одного ответа, другая — кэширование контекста (prompt caching): переиспользование общего начала запросов."
       >
         <ScenePoints
           items={[
