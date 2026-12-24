@@ -613,7 +613,7 @@ export const SOURCES: readonly Source[] = [
     publisher: 'Anthropic · Claude Docs',
     year: '2026',
     url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching',
-    note: 'Явные точки кэширования префикса, точное совпадение, TTL и стоимость.',
+    note: 'Автоматическое кэширование и явные точки cache_control, TTL и стоимость.',
   },
   {
     title: 'Prompt caching',

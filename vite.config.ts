@@ -7,7 +7,9 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
-    chunkSizeWarningLimit: 900,
+    // Словарь o200k_base — лениво загружаемый чанк страницы токенов (~1 МБ gzip);
+    // начальный бандл остаётся около 200 КБ gzip.
+    chunkSizeWarningLimit: 2300,
   },
   test: {
     globals: true,
@@ -18,4 +20,3 @@ export default defineConfig({
     testTimeout: 15000,
   },
 });
-

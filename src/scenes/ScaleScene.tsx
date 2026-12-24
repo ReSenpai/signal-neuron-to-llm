@@ -36,7 +36,8 @@ export default function ScaleScene({ scene }: SceneProps) {
         />
         <Takeaway>
           MoE экономит вычисления на токен, но не отменяет хранение всех
-          параметров. Точные размеры GPT и Claude не раскрыты.
+          параметров. Точные размеры современных флагманских GPT и Claude не
+          раскрыты.
         </Takeaway>
         <HonestyNote>
           Калькулятор показывает только арифметику весов. Реальный расход памяти
@@ -49,4 +50,3 @@ export default function ScaleScene({ scene }: SceneProps) {
     </article>
   );
 }
-

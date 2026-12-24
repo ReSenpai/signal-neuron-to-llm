@@ -41,9 +41,9 @@ export default function CachingScene({ scene }: SceneProps) {
         </Takeaway>
         <HonestyNote>
           KV-пример основан на Llama 3 8B. Политики кэша префикса различаются:
-          Anthropic использует явные точки кэша, OpenAI — автоматическое
-          переиспользование подходящих префиксов; TTL, минимальная длина и
-          скидки зависят от модели.
+          Anthropic поддерживает автоматическое кэширование и явные точки
+          cache_control, OpenAI — автоматическое переиспользование подходящих
+          префиксов; TTL, минимальная длина и скидки зависят от модели.
         </HonestyNote>
       </SceneCopy>
       <div className="scene-viz">
@@ -52,4 +52,3 @@ export default function CachingScene({ scene }: SceneProps) {
     </article>
   );
 }
-

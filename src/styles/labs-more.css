@@ -980,7 +980,7 @@
 .context-limit-line em {
   position: absolute;
   top: -16px;
-  right: -1px;
+  right: 4px;
   padding: 2px 4px;
   border: 1px solid rgba(235, 242, 233, 0.18);
   border-radius: 4px;

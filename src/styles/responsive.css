@@ -561,7 +561,7 @@
   }
 
   .neuron-diagram {
-    min-width: 500px;
+    min-width: 0;
   }
 
   .neuron-equation-card {
@@ -621,6 +621,10 @@
     grid-template-columns: 1fr;
   }
 
+  .embedding-side {
+    grid-template-columns: 1fr;
+  }
+
   .embedding-map {
     border-radius: 13px;
   }
@@ -641,7 +645,24 @@
   /* Attention */
 
   .attention-canvas {
-    min-width: 510px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .attention-scroll {
+    margin: 0;
+    padding: 0;
+    overflow-x: visible;
+  }
+
+  .attention-tokens {
+    gap: 1px;
+  }
+
+  .attention-token {
+    padding: 6px 0 5px;
+    font-size: 9px;
+    letter-spacing: -0.02em;
   }
 
   .attention-instruction {
@@ -687,10 +708,47 @@
 
   .transformer-visual {
     padding: 7px 7px 2px;
+    overflow-x: visible;
   }
 
   .tf-canvas {
-    min-width: 480px;
+    min-width: 0;
+  }
+
+  .tf-side {
+    gap: 3px 6px;
+    padding: 7px 8px;
+  }
+
+  .tf-layer {
+    grid-template-columns: 32px 27px minmax(0, 1fr) 10px 27px minmax(0, 1fr) 10px;
+    gap: 3px;
+    padding: 10px 6px 6px;
+  }
+
+  .tf-layer-label {
+    font-size: 5.8px;
+  }
+
+  .tf-norm {
+    font-size: 6px;
+  }
+
+  .tf-block {
+    padding: 4px;
+  }
+
+  .tf-block strong {
+    font-size: 8.5px;
+  }
+
+  .tf-block small {
+    font-size: 6px;
+  }
+
+  .tf-residual {
+    right: 8px;
+    left: 38px;
   }
 
   .transformer-stages {
@@ -887,7 +945,7 @@
   }
 
   .context-bar-wrap {
-    padding-top: 16px;
+    padding-top: 4px;
   }
 
   .context-layout {
@@ -903,9 +961,7 @@
   }
 
   .context-limit-line em {
-    top: -15px;
-    padding: 2px 3px;
-    font-size: 5.6px;
+    display: none;
   }
 
   .context-aside > .btn {
@@ -1001,7 +1057,22 @@
   /* Anatomy */
 
   .anatomy-rail {
-    min-width: 560px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .anatomy-rail-wrap {
+    padding-bottom: 0;
+    overflow-x: visible;
+  }
+
+  .anatomy-stop {
+    padding: 5px 5px 5px;
+  }
+
+  .anatomy-stop-name {
+    font-size: 8px;
   }
 
   .anatomy-card {
@@ -1255,6 +1326,10 @@
   .hero-board-foot {
     padding-top: 6px;
     padding-bottom: 8px;
+  }
+
+  .embedding-map {
+    aspect-ratio: 2 / 1;
   }
 
   .pillar-card {

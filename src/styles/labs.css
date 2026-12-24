@@ -49,16 +49,15 @@
 .viz-panel::before {
   position: absolute;
   z-index: -1;
-  top: -80px;
-  right: -80px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: var(--panel-accent);
-  opacity: 0.05;
+  top: 0;
+  right: 0;
+  width: 230px;
+  height: 180px;
+  border-radius: 0 0 0 100%;
+  background: radial-gradient(circle at 100% 0, var(--panel-accent), transparent 68%);
+  opacity: 0.13;
   content: '';
   pointer-events: none;
-  filter: blur(10px);
 }
 
 .viz-head {
@@ -923,9 +922,9 @@
 /* ───────────── EmbeddingLab ───────────── */
 
 .embedding-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   align-items: stretch;
 }
 
@@ -940,7 +939,7 @@
 .embedding-map {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--viz-line);
   border-radius: 15px;
@@ -978,7 +977,7 @@
   background: rgba(14, 21, 17, 0.93);
   color: #eaf1eb;
   font-family: var(--font-body);
-  font-size: clamp(6.8px, 1.82cqw, 11px);
+  font-size: clamp(6.8px, 1.82cqw, 12px);
   font-weight: 650;
   line-height: 1;
   white-space: nowrap;
@@ -1094,9 +1093,10 @@
 }
 
 .embedding-side {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  align-items: stretch;
   min-width: 0;
 }
 
@@ -1110,6 +1110,12 @@
 
 .neighbours-card {
   flex: 1 1 auto;
+}
+
+.analogy-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .neighbours-card .side-card-head h3 {
