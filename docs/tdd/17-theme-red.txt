@@ -1,0 +1,1011 @@
+
+ RUN  v3.2.7 <project>
+
+ ❯ tests/theme.test.tsx (3 tests | 3 failed) 676ms
+   × тёмная тема по умолчанию > включает тёмную тему при первом запуске и предлагает переключиться на светлую 57ms
+     → expected undefined to be 'dark' // Object.is equality
+   × тёмная тема по умолчанию > переключает на светлую, сохраняет выбор и восстанавливает его при повторном открытии 596ms
+     → Unable to find an accessible element with the role "button" and name `/переключить на светлую тему/i`
+
+Here are the accessible roles:
+
+  link:
+
+  Name "К содержанию":
+  <a
+    class="skip-link"
+    href="#main-content"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="topbar"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "СИГНАЛ — на первую сцену":
+  <button
+    aria-label="СИГНАЛ — на первую сцену"
+    class="brand"
+    type="button"
+  />
+
+  Name "Все сцены: открыть обзор":
+  <button
+    aria-label="Все сцены: открыть обзор"
+    class="topbar-button"
+    type="button"
+  />
+
+  Name "Шпаргалка: термины и источники":
+  <button
+    aria-label="Шпаргалка: термины и источники"
+    class="topbar-button"
+    type="button"
+  />
+
+  Name "Начать с нуля":
+  <button
+    class="btn btn-primary btn-lg"
+    type="button"
+  />
+
+  Name "Предыдущая сцена":
+  <button
+    aria-label="Предыдущая сцена"
+    class="control-btn"
+    disabled=""
+    title="Предыдущая сцена (←)"
+    type="button"
+  />
+
+  Name "Сцена 01: Старт":
+  <button
+    aria-current="step"
+    aria-label="Сцена 01: Старт"
+    class="scene-dot"
+    title="01 · Старт"
+    type="button"
+  />
+
+  Name "Сцена 02: Нейрон":
+  <button
+    aria-label="Сцена 02: Нейрон"
+    class="scene-dot"
+    title="02 · Нейрон"
+    type="button"
+  />
+
+  Name "Сцена 03: Обучение":
+  <button
+    aria-label="Сцена 03: Обучение"
+    class="scene-dot"
+    title="03 · Обучение"
+    type="button"
+  />
+
+  Name "Сцена 04: Токены":
+  <button
+    aria-label="Сцена 04: Токены"
+    class="scene-dot"
+    title="04 · Токены"
+    type="button"
+  />
+
+  Name "Сцена 05: Смысл":
+  <button
+    aria-label="Сцена 05: Смысл"
+    class="scene-dot"
+    title="05 · Смысл"
+    type="button"
+  />
+
+  Name "Сцена 06: Внимание":
+  <button
+    aria-label="Сцена 06: Внимание"
+    class="scene-dot"
+    title="06 · Внимание"
+    type="button"
+  />
+
+  Name "Сцена 07: Трансформер":
+  <button
+    aria-label="Сцена 07: Трансформер"
+    class="scene-dot"
+    title="07 · Трансформер"
+    type="button"
+  />
+
+  Name "Сцена 08: Генерация":
+  <button
+    aria-label="Сцена 08: Генерация"
+    class="scene-dot"
+    title="08 · Генерация"
+    type="button"
+  />
+
+  Name "Сцена 09: Обучение LLM":
+  <button
+    aria-label="Сцена 09: Обучение LLM"
+    class="scene-dot"
+    title="09 · Обучение LLM"
+    type="button"
+  />
+
+  Name "Сцена 10: Масштаб":
+  <button
+    aria-label="Сцена 10: Масштаб"
+    class="scene-dot"
+    title="10 · Масштаб"
+    type="button"
+  />
+
+  Name "Сцена 11: Инференс":
+  <button
+    aria-label="Сцена 11: Инференс"
+    class="scene-dot"
+    title="11 · Инференс"
+    type="button"
+  />
+
+  Name "Сцена 12: Контекст":
+  <button
+    aria-label="Сцена 12: Контекст"
+    class="scene-dot"
+    title="12 · Контекст"
+    type="button"
+  />
+
+  Name "Сцена 13: Кэши":
+  <button
+    aria-label="Сцена 13: Кэши"
+    class="scene-dot"
+    title="13 · Кэши"
+    type="button"
+  />
+
+  Name "Сцена 14: Харнес":
+  <button
+    aria-label="Сцена 14: Харнес"
+    class="scene-dot"
+    title="14 · Харнес"
+    type="button"
+  />
+
+  Name "Сцена 15: Анатомия":
+  <button
+    aria-label="Сцена 15: Анатомия"
+    class="scene-dot"
+    title="15 · Анатомия"
+    type="button"
+  />
+
+  Name "Сцена 16: Итоги":
+  <button
+    aria-label="Сцена 16: Итоги"
+    class="scene-dot"
+    title="16 · Итоги"
+    type="button"
+  />
+
+  Name "Следующая сцена":
+  <button
+    aria-label="Следующая сцена"
+    class="control-btn control-btn--next"
+    title="Следующая сцена (→)"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Разделы презентации":
+  <nav
+    aria-label="Разделы презентации"
+    class="topbar-actions"
+  />
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  <main
+    class="deck"
+    id="main-content"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="scene scene--hero"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="hero-kicker"
+  />
+
+  Name "":
+  <p
+    class="hero-lead"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "От одного нейрона до LLM":
+  <h1
+    aria-label="От одного нейрона до LLM"
+    class="hero-title"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "Живая схема сигнала":
+  <div
+    aria-label="Живая схема сигнала"
+    class="hero-visual"
+    role="group"
+  />
+
+  Name "Быстрый переход по сценам":
+  <div
+    aria-label="Быстрый переход по сценам"
+    class="scene-dots"
+    role="group"
+  />
+
+  --------------------------------------------------
+  emphasis:
+
+  Name "":
+  <em />
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "Управление презентацией":
+  <footer
+    aria-label="Управление презентацией"
+    class="controls"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="app"
+      data-act="ink"
+      data-scene="start"
+    >
+      <a
+        class="skip-link"
+        href="#main-content"
+      >
+        К содержанию
+      </a>
+      <header
+        class="topbar"
+      >
+        <div
+          class="topbar-inner"
+        >
+          <button
+            aria-label="СИГНАЛ — на первую сцену"
+            class="brand"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="brand-mark"
+              height="32"
+              viewBox="0 0 36 32"
+              width="36"
+            >
+              <path
+                d="M3 16h10m10 0h10M13 16l6-9m0 0l7 9m-7-9v18m0 0l-7-9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle
+                cx="3"
+                cy="16"
+                fill="currentColor"
+                r="3"
+              />
+              <circle
+                cx="19"
+                cy="7"
+                fill="currentColor"
+                r="3.2"
+              />
+              <circle
+                cx="29"
+                cy="16"
+                fill="currentColor"
+                r="3"
+              />
+              <circle
+                cx="19"
+                cy="25"
+                fill="#ff5a2f"
+                r="3.2"
+              />
+            </svg>
+            <span
+              class="brand-word"
+            >
+              СИГНАЛ
+            </span>
+            <span
+              aria-hidden="true"
+              class="brand-sub"
+            >
+              от нейрона до LLM
+            </span>
+          </button>
+          <div
+            aria-hidden="true"
+            class="topbar-center"
+          >
+            <span
+              class="topbar-act"
+            >
+              Вступление
+               · 
+              Один сигнал
+            </span>
+            <span
+              class="nav-count"
+            >
+              01
+               / 
+              16
+            </span>
+          </div>
+          <nav
+            aria-label="Разделы презентации"
+            class="topbar-actions"
+          >
+            <button
+              aria-label="Все сцены: открыть обзор"
+              class="topbar-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 20 20"
+                width="18"
+              >
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="3"
+                  y="3"
+                />
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="11.5"
+                  y="3"
+                />
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="3"
+                  y="11.5"
+                />
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="11.5"
+                  y="11.5"
+                />
+              </svg>
+              <span>
+                Все сцены
+              </span>
+            </button>
+            <button
+              aria-label="Шпаргалка: термины и источники"
+              class="topbar-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 20 20"
+                width="18"
+              >
+                <path
+                  d="M3.2 4.3c2.5-.6 4.9-.2 6.8 1 1.9-1.2 4.3-1.6 6.8-1v11.2c-2.5-.6-4.9-.2-6.8 1-1.9-1.2-4.3-1.6-6.8-1V4.3Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="1.6"[3...
+   × тёмная тема по умолчанию > игнорирует неизвестное сохранённое значение и остаётся тёмной 22ms
+     → expected undefined to be 'dark' // Object.is equality
+node.exe : 
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/theme.test.tsx > тёмная тема по умолчанию > включает тёмную тему при первом запуске и предлагает 
+переключиться на светлую
+AssertionError: expected undefined to be 'dark' // Object.is equality
+
+- Expected: 
+"dark"
+
++ Received: 
+undefined
+
+ ❯ tests/theme.test.tsx:14:52
+     12|   it('включает тёмную тему при первом запуске и предлагает переключить…
+     13|     render(<App />);
+     14|     expect(document.documentElement.dataset.theme).toBe('dark');
+       |                                                    ^
+     15|     const toggle = screen.getByRole('button', {
+     16|       name: /переключить на светлую тему/i,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/theme.test.tsx > тёмная тема по умолчанию > переключает на светлую, сохраняет выбор и восстанавливает его 
+при повторном открытии
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/переключить на 
+светлую тему/i`
+
+Here are the accessible roles:
+
+  link:
+
+  Name "К содержанию":
+  <a
+    class="skip-link"
+    href="#main-content"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="topbar"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "СИГНАЛ — на первую сцену":
+  <button
+    aria-label="СИГНАЛ — на первую сцену"
+    class="brand"
+    type="button"
+  />
+
+  Name "Все сцены: открыть обзор":
+  <button
+    aria-label="Все сцены: открыть обзор"
+    class="topbar-button"
+    type="button"
+  />
+
+  Name "Шпаргалка: термины и источники":
+  <button
+    aria-label="Шпаргалка: термины и источники"
+    class="topbar-button"
+    type="button"
+  />
+
+  Name "Начать с нуля":
+  <button
+    class="btn btn-primary btn-lg"
+    type="button"
+  />
+
+  Name "Предыдущая сцена":
+  <button
+    aria-label="Предыдущая сцена"
+    class="control-btn"
+    disabled=""
+    title="Предыдущая сцена (←)"
+    type="button"
+  />
+
+  Name "Сцена 01: Старт":
+  <button
+    aria-current="step"
+    aria-label="Сцена 01: Старт"
+    class="scene-dot"
+    title="01 · Старт"
+    type="button"
+  />
+
+  Name "Сцена 02: Нейрон":
+  <button
+    aria-label="Сцена 02: Нейрон"
+    class="scene-dot"
+    title="02 · Нейрон"
+    type="button"
+  />
+
+  Name "Сцена 03: Обучение":
+  <button
+    aria-label="Сцена 03: Обучение"
+    class="scene-dot"
+    title="03 · Обучение"
+    type="button"
+  />
+
+  Name "Сцена 04: Токены":
+  <button
+    aria-label="Сцена 04: Токены"
+    class="scene-dot"
+    title="04 · Токены"
+    type="button"
+  />
+
+  Name "Сцена 05: Смысл":
+  <button
+    aria-label="Сцена 05: Смысл"
+    class="scene-dot"
+    title="05 · Смысл"
+    type="button"
+  />
+
+  Name "Сцена 06: Внимание":
+  <button
+    aria-label="Сцена 06: Внимание"
+    class="scene-dot"
+    title="06 · Внимание"
+    type="button"
+  />
+
+  Name "Сцена 07: Трансформер":
+  <button
+    aria-label="Сцена 07: Трансформер"
+    class="scene-dot"
+    title="07 · Трансформер"
+    type="button"
+  />
+
+  Name "Сцена 08: Генерация":
+  <button
+    aria-label="Сцена 08: Генерация"
+    class="scene-dot"
+    title="08 · Генерация"
+    type="button"
+  />
+
+  Name "Сцена 09: Обучение LLM":
+  <button
+    aria-label="Сцена 09: Обучение LLM"
+    class="scene-dot"
+    title="09 · Обучение LLM"
+    type="button"
+  />
+
+  Name "Сцена 10: Масштаб":
+  <button
+    aria-label="Сцена 10: Масштаб"
+    class="scene-dot"
+    title="10 · Масштаб"
+    type="button"
+  />
+
+  Name "Сцена 11: Инференс":
+  <button
+    aria-label="Сцена 11: Инференс"
+    class="scene-dot"
+    title="11 · Инференс"
+    type="button"
+  />
+
+  Name "Сцена 12: Контекст":
+  <button
+    aria-label="Сцена 12: Контекст"
+    class="scene-dot"
+    title="12 · Контекст"
+    type="button"
+  />
+
+  Name "Сцена 13: Кэши":
+  <button
+    aria-label="Сцена 13: Кэши"
+    class="scene-dot"
+    title="13 · Кэши"
+    type="button"
+  />
+
+  Name "Сцена 14: Харнес":
+  <button
+    aria-label="Сцена 14: Харнес"
+    class="scene-dot"
+    title="14 · Харнес"
+    type="button"
+  />
+
+  Name "Сцена 15: Анатомия":
+  <button
+    aria-label="Сцена 15: Анатомия"
+    class="scene-dot"
+    title="15 · Анатомия"
+    type="button"
+  />
+
+  Name "Сцена 16: Итоги":
+  <button
+    aria-label="Сцена 16: Итоги"
+    class="scene-dot"
+    title="16 · Итоги"
+    type="button"
+  />
+
+  Name "Следующая сцена":
+  <button
+    aria-label="Следующая сцена"
+    class="control-btn control-btn--next"
+    title="Следующая сцена (→)"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Разделы презентации":
+  <nav
+    aria-label="Разделы презентации"
+    class="topbar-actions"
+  />
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  <main
+    class="deck"
+    id="main-content"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="scene scene--hero"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="hero-kicker"
+  />
+
+  Name "":
+  <p
+    class="hero-lead"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "От одного нейрона до LLM":
+  <h1
+    aria-label="От одного нейрона до LLM"
+    class="hero-title"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "Живая схема сигнала":
+  <div
+    aria-label="Живая схема сигнала"
+    class="hero-visual"
+    role="group"
+  />
+
+  Name "Быстрый переход по сценам":
+  <div
+    aria-label="Быстрый переход по сценам"
+    class="scene-dots"
+    role="group"
+  />
+
+  --------------------------------------------------
+  emphasis:
+
+  Name "":
+  <em />
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "Управление презентацией":
+  <footer
+    aria-label="Управление презентацией"
+    class="controls"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="app"
+      data-act="ink"
+      data-scene="start"
+    >
+      <a
+        class="skip-link"
+        href="#main-content"
+      >
+        К содержанию
+      </a>
+      <header
+        class="topbar"
+      >
+        <div
+          class="topbar-inner"
+        >
+          <button
+            aria-label="СИГНАЛ — на первую сцену"
+            class="brand"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="brand-mark"
+              height="32"
+              viewBox="0 0 36 32"
+              width="36"
+            >
+              <path
+                d="M3 16h10m10 0h10M13 16l6-9m0 0l7 9m-7-9v18m0 0l-7-9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle
+                cx="3"
+                cy="16"
+                fill="currentColor"
+                r="3"
+              />
+              <circle
+                cx="19"
+                cy="7"
+                fill="currentColor"
+                r="3.2"
+              />
+              <circle
+                cx="29"
+                cy="16"
+                fill="currentColor"
+                r="3"
+              />
+              <circle
+                cx="19"
+                cy="25"
+                fill="#ff5a2f"
+                r="3.2"
+              />
+            </svg>
+            <span
+              class="brand-word"
+            >
+              СИГНАЛ
+            </span>
+            <span
+              aria-hidden="true"
+              class="brand-sub"
+            >
+              от нейрона до LLM
+            </span>
+          </button>
+          <div
+            aria-hidden="true"
+            class="topbar-center"
+          >
+            <span
+              class="topbar-act"
+            >
+              Вступление
+               · 
+              Один сигнал
+            </span>
+            <span
+              class="nav-count"
+            >
+              01
+               / 
+              16
+            </span>
+          </div>
+          <nav
+            aria-label="Разделы презентации"
+            class="topbar-actions"
+          >
+            <button
+              aria-label="Все сцены: открыть обзор"
+              class="topbar-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 20 20"
+                width="18"
+              >
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="3"
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  01:34:31
+   Duration  3.00s (transform 329ms, setup 263ms, collect 556ms, tests 676ms, environment 1.11s, prepare 163ms)
+
+                  y="3"
+                />
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="11.5"
+                  y="3"
+                />
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="3"
+                  y="11.5"
+                />
+                <rect
+                  fill="none"
+                  height="5.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  width="5.5"
+                  x="11.5"
+                  y="11.5"
+                />
+              </svg>
+              <span>
+                Все сцены
+              </span>
+            </button>
+            <button
+              aria-label="Шпаргалка: термины и источники"
+              class="topbar-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                height="18"
+                viewBox="0 0 20 20"
+                width="18"
+              >
+                <path
+                  d="M3.2 4.3c2.5-.6 4.9-.2 6.8 1 1.9-1.2 4.3-1.6 6.8-1v11.2c-2.5-.6-4.9-.2-6.8 
+1-1.9-1.2-4.3-1.6-6.8-1V4.3Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="1.6"[3...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/theme.test.tsx:26:14
+     24|     const view = render(<App />);
+     25|     await user.click(
+     26|       screen.getByRole('button', { name: /переключить на светлую тему/…
+       |              ^
+     27|     );
+     28|     expect(document.documentElement.dataset.theme).toBe('light');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/theme.test.tsx > тёмная тема по умолчанию > игнорирует неизвестное сохранённое значение и остаётся тёмной
+AssertionError: expected undefined to be 'dark' // Object.is equality
+
+- Expected: 
+"dark"
+
++ Received: 
+undefined
+
+ ❯ tests/theme.test.tsx:45:52
+     43|     window.localStorage.setItem('signal-theme', 'neon');
+     44|     render(<App />);
+     45|     expect(document.documentElement.dataset.theme).toBe('dark');
+       |                                                    ^
+     46|   });
+     47| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

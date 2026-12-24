@@ -151,6 +151,7 @@ async function layoutReport(page) {
   return page.evaluate(() => {
     const scroller = document.querySelector('.scene-scroll');
     const panel = document.querySelector('.viz-panel');
+    const topbarInner = document.querySelector('.topbar-inner');
     const title = document.querySelector('h1');
     const panelOverflow = panel ? panel.scrollWidth - panel.clientWidth : 0;
     const badElements = [];
@@ -168,6 +169,9 @@ async function layoutReport(page) {
     return {
       title: title?.textContent?.trim() ?? '',
       docOverflowX: document.documentElement.scrollWidth - window.innerWidth,
+      topbarOverflowX: topbarInner
+        ? topbarInner.scrollWidth - topbarInner.clientWidth
+        : 0,
       panelOverflowX: panelOverflow,
       vertical: scroller ? scroller.scrollHeight - scroller.clientHeight : 0,
       scene: document.querySelector('.app')?.getAttribute('data-scene'),
@@ -207,6 +211,46 @@ try {
     /От одного нейрона до LLM/i,
   );
 
+  // Тёмная тема включена по умолчанию; переключатель сохраняет выбор.
+  assert.equal(
+    await page.evaluate(() => document.documentElement.dataset.theme),
+    'dark',
+  );
+  assert.equal(
+    await page.locator('meta[name="theme-color"]').getAttribute('content'),
+    '#0b100d',
+  );
+  const darkBackground = await page.evaluate(
+    () => getComputedStyle(document.body).backgroundColor,
+  );
+  await page.getByRole('button', { name: /Переключить на светлую тему/i }).click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  assert.equal(
+    await page.evaluate(() => window.localStorage.getItem('signal-theme')),
+    'light',
+  );
+  const lightBackground = await page.evaluate(
+    () => getComputedStyle(document.body).backgroundColor,
+  );
+  assert.notEqual(lightBackground, darkBackground, 'тема не изменила фон страницы');
+  assert.equal(
+    await page.locator('meta[name="theme-color"]').getAttribute('content'),
+    '#f2eee3',
+  );
+  await page.screenshot({
+    path: path.join(SHOTS, 'desktop-start-light.png'),
+    animations: 'disabled',
+  });
+  await page.reload({ waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  await page.getByRole('button', { name: /Переключить на тёмную тему/i }).click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  assert.equal(
+    await page.evaluate(() => window.localStorage.getItem('signal-theme')),
+    'dark',
+  );
+
   for (const [id, navTitle] of SCENES) {
     await show(page, id, navTitle);
     const report = await layoutReport(page);
@@ -214,11 +258,13 @@ try {
       vertical: report.vertical,
       panelOverflowX: report.panelOverflowX,
       docOverflowX: report.docOverflowX,
+      topbarOverflowX: report.topbarOverflowX,
     };
     assert.equal(report.scene, id, `desktop: открыта не та сцена ${id}`);
     assert.ok(report.title.length > 7, `desktop: пустой заголовок сцены ${id}`);
     assert.ok(report.docOverflowX <= 1, `desktop: горизонтальная прокрутка на ${id}`);
     assert.ok(report.panelOverflowX <= 1, `desktop: панель шире сцены на ${id}`);
+    assert.ok(report.topbarOverflowX <= 1, `desktop: шапка не помещается на ${id}`);
     assert.ok(report.vertical <= 1, `desktop 1440×900: сцена ${id} не помещается по высоте (+${report.vertical}px)`);
     await page.screenshot({
       path: path.join(SHOTS, `desktop-${id}.png`),
@@ -492,6 +538,10 @@ try {
   attachErrorCollectors(mpage, 'mobile', errors);
   await mpage.goto(baseUrl, { waitUntil: 'load' });
   await mpage.evaluate(() => document.fonts.ready);
+  assert.equal(
+    await mpage.evaluate(() => document.documentElement.dataset.theme),
+    'dark',
+  );
 
   for (const [id, navTitle] of SCENES) {
     await show(mpage, id, navTitle);
@@ -499,12 +549,14 @@ try {
     mobileFit[id] = {
       panelOverflowX: report.panelOverflowX,
       docOverflowX: report.docOverflowX,
+      topbarOverflowX: report.topbarOverflowX,
       vertical: report.vertical,
       scrollContainers: report.badElements,
     };
     assert.equal(report.scene, id, `mobile: открыта не та сцена ${id}`);
     assert.ok(report.docOverflowX <= 1, `mobile: горизонтальная прокрутка на ${id}`);
     assert.ok(report.panelOverflowX <= 1, `mobile: панель шире экрана на ${id}`);
+    assert.ok(report.topbarOverflowX <= 1, `mobile: шапка не помещается на ${id}`);
     await mpage.screenshot({
       path: path.join(SHOTS, `mobile-${id}.png`),
       animations: 'disabled',
@@ -533,6 +585,14 @@ try {
   assert.equal(await dataValue(mpage.locator('output[aria-label="Выход нейрона"]')), 0);
 
   await show(mpage, 'start', 'Старт');
+  await mpage.getByRole('button', { name: /Переключить на светлую тему/i }).click();
+  await mpage.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  await mpage.screenshot({
+    path: path.join(SHOTS, 'mobile-start-light.png'),
+    animations: 'disabled',
+  });
+  await mpage.getByRole('button', { name: /Переключить на тёмную тему/i }).click();
+  await mpage.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   await mpage.getByRole('button', { name: /Все сцены: открыть обзор/i }).click();
   await mpage.getByRole('dialog', { name: /Карта презентации/i }).waitFor();
   await mpage.screenshot({
@@ -569,9 +629,11 @@ try {
         vertical: report.vertical,
         panelOverflowX: report.panelOverflowX,
         docOverflowX: report.docOverflowX,
+        topbarOverflowX: report.topbarOverflowX,
       };
       assert.ok(report.docOverflowX <= 1, `${name}: горизонтальная прокрутка на ${id}`);
       assert.ok(report.panelOverflowX <= 1, `${name}: панель шире экрана на ${id}`);
+      assert.ok(report.topbarOverflowX <= 1, `${name}: шапка не помещается на ${id}`);
     }
     await context.close();
   }
@@ -580,8 +642,9 @@ try {
 
   const summary = {
     checked: {
+      theme: 'тёмная тема по умолчанию; переключение на светлую, сохранение после reload и возврат',
       desktop: '1440×900: 16 сцен, все ключевые взаимодействия, обзор, глоссарий, источники',
-      mobile: '390×844: 16 сцен, панели, сенсорные взаимодействия и модальные окна',
+      mobile: '390×844: 16 сцен, панели, сенсорные взаимодействия, тема и модальные окна',
       tablet: '768×1024: 16 сцен без горизонтального переполнения',
       laptop: '1366×768: 16 сцен без горизонтального переполнения',
     },

@@ -19,9 +19,22 @@ type Overlay =
   | { kind: 'glossary'; tab: 'terms' | 'sources' }
   | null;
 
+type Theme = 'dark' | 'light';
+
+const THEME_STORAGE_KEY = 'signal-theme';
+
+function readInitialTheme(): Theme {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
 export default function App() {
   const [index, setIndex] = useState(() => parseSceneHash(window.location.hash));
   const [overlay, setOverlay] = useState<Overlay>(null);
+  const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scene = SCENES[index];
@@ -56,6 +69,18 @@ export default function App() {
       window.removeEventListener('hashchange', syncFromLocation);
     };
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Приватный режим или запрет хранилища: тема всё равно работает в этой сессии.
+    }
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#0b100d' : '#f2eee3');
+  }, [theme]);
 
   useEffect(() => {
     document.title = `${scene.number} / ${SCENE_COUNT} · ${scene.navTitle} — СИГНАЛ`;
@@ -134,7 +159,7 @@ export default function App() {
             </span>
           </div>
 
-          <nav className="topbar-actions" aria-label="Разделы презентации">
+          <nav className="topbar-actions" aria-label="Навигация и настройки">
             <button
               type="button"
               className="topbar-button"
@@ -152,6 +177,18 @@ export default function App() {
             >
               <BookIcon />
               <span>Шпаргалка</span>
+            </button>
+            <button
+              type="button"
+              className="topbar-button theme-toggle"
+              aria-label={`Переключить на ${theme === 'dark' ? 'светлую' : 'тёмную'} тему`}
+              title={`Сейчас: ${theme === 'dark' ? 'тёмная' : 'светлая'} тема`}
+              onClick={() =>
+                setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+              }
+            >
+              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              <span>{theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}</span>
             </button>
           </nav>
         </div>
@@ -305,6 +342,35 @@ function BookIcon() {
         strokeLinejoin="round"
       />
       <path d="M10 5.3v11.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+      <circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M10 2v2M10 16v2M2 10h2M16 10h2M4.4 4.4l1.4 1.4M14.2 14.2l1.4 1.4M15.6 4.4l-1.4 1.4M5.8 14.2l-1.4 1.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+      <path
+        d="M15.8 12.7A6.6 6.6 0 0 1 7.3 4.2a6.6 6.6 0 1 0 8.5 8.5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

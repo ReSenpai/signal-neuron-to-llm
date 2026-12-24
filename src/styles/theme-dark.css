@@ -1,0 +1,348 @@
+/* ───────────── Тёмная тема: по умолчанию ─────────────
+   Светлая «бумажная» тема остаётся в основных файлах и включается
+   переключателем в шапке. Здесь — только переопределения для [data-theme='dark']. */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  background-color: #0a0f0d;
+
+  --paper: #0a0f0d;
+  --paper-soft: #0e1612;
+  --paper-card: #111b15;
+  --paper-bright: #15221b;
+  --ink: #f2eee3;
+  --ink-2: #c0ccc2;
+  --ink-3: #91a096;
+  --ink-faint: #6e7d73;
+  --line: rgba(238, 242, 233, 0.16);
+  --line-soft: rgba(238, 242, 233, 0.085);
+  --line-strong: rgba(238, 242, 233, 0.32);
+
+  --orange: #ff7a55;
+  --orange-bright: #ff9777;
+  --orange-ink: #ff9b7e;
+  --blue: #98a6ff;
+  --blue-ink: #a2aeff;
+  --blue-deep: #586dff;
+  --lime: #d8ff63;
+  --lime-ink: #d8ff63;
+  --sky: #65dcff;
+  --violet: #c9b0ff;
+  --violet-ink: #ceb8ff;
+  --pink: #ff9fcf;
+  --signal: #ff6b3d;
+  --signal-dark: #ff9678;
+}
+
+:root[data-theme='dark'] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 92% 3%, rgba(255, 107, 61, 0.15), transparent 25%),
+    radial-gradient(circle at 2% 97%, rgba(88, 109, 255, 0.14), transparent 28%),
+    linear-gradient(rgba(238, 242, 233, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 242, 233, 0.028) 1px, transparent 1px);
+  background-size: auto, auto, 76px 76px, 76px 76px;
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] ::selection {
+  background: var(--lime);
+  color: #101510;
+}
+
+:root[data-theme='dark'] .app[data-act='bricks'] {
+  --act-color: var(--orange-bright);
+}
+
+:root[data-theme='dark'] .app[data-act='language'] {
+  --act-color: var(--blue);
+}
+
+:root[data-theme='dark'] .app[data-act='scale'] {
+  --act-color: var(--lime);
+}
+
+:root[data-theme='dark'] .app[data-act='system'] {
+  --act-color: var(--violet);
+}
+
+:root[data-theme='dark'] a:not(.sources-list a):not(.skip-link) {
+  color: inherit;
+}
+
+/* ───────────── Верхняя панель и подвал ───────────── */
+
+:root[data-theme='dark'] .topbar {
+  background: rgba(10, 15, 13, 0.86);
+}
+
+:root[data-theme='dark'] .topbar-center {
+  border-color: var(--line-soft);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+:root[data-theme='dark'] .topbar-button:first-child {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='dark'] .topbar-button:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-bright);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .topbar-button.theme-toggle svg {
+  color: var(--signal-dark);
+}
+
+:root[data-theme='dark'] .controls {
+  background: rgba(10, 15, 13, 0.88);
+}
+
+:root[data-theme='dark'] .scene-scroll {
+  scrollbar-color: rgba(238, 242, 233, 0.24) transparent;
+}
+
+:root[data-theme='dark'] .scene-scroll::-webkit-scrollbar-thumb {
+  background: rgba(238, 242, 233, 0.24);
+  background-clip: content-box;
+}
+
+:root[data-theme='dark'] .scene-dot span {
+  background: rgba(238, 242, 233, 0.22);
+}
+
+:root[data-theme='dark'] .scene-dot:hover span {
+  background: var(--ink);
+}
+
+:root[data-theme='dark'] .scene-dot[aria-current='step'] span {
+  background: var(--ink);
+}
+
+:root[data-theme='dark'] kbd {
+  border-color: rgba(238, 242, 233, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-2);
+}
+
+/* Глобальные кнопки: переменные уже инвертированы, правим только «зашитые» цвета */
+
+:root[data-theme='dark'] .btn-ghost:not(:disabled):hover {
+  background: rgba(238, 242, 233, 0.07);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .skip-link {
+  background: var(--lime);
+  color: #101510;
+}
+
+/* ───────────── Текст сцен ───────────── */
+
+:root[data-theme='dark'] .scene-kicker-number {
+  background: var(--lime);
+  color: #101510;
+}
+
+:root[data-theme='dark'] .scene-formula {
+  background: rgba(255, 255, 255, 0.042);
+  border-left-color: var(--signal);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+}
+
+:root[data-theme='dark'] .takeaway {
+  border: 1px solid rgba(238, 242, 233, 0.13);
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 107, 61, 0.15), transparent 42%),
+    #151f19;
+  color: #f2eee3;
+  box-shadow: 4px 4px 0 var(--signal);
+}
+
+:root[data-theme='dark'] .takeaway p {
+  color: #edf2ec;
+}
+
+:root[data-theme='dark'] .honesty-note {
+  border-top-color: rgba(238, 242, 233, 0.17);
+  color: var(--ink-3);
+}
+
+:root[data-theme='dark'] .pillar-card {
+  border-color: rgba(238, 242, 233, 0.15);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+:root[data-theme='dark'] .pillar-card strong {
+  color: var(--ink);
+}
+
+/* ───────────── Титул ───────────── */
+
+:root[data-theme='dark'] .hero-llm {
+  border: 1px solid rgba(8, 12, 9, 0.25);
+  box-shadow: 0.055em 0.06em 0 rgba(0, 0, 0, 0.58);
+}
+
+:root[data-theme='dark'] .hero-act {
+  border-top-color: rgba(238, 242, 233, 0.17);
+}
+
+:root[data-theme='dark'] .hero-board {
+  border-color: rgba(238, 242, 233, 0.18);
+  box-shadow: 9px 9px 0 var(--blue-deep);
+}
+
+:root[data-theme='dark'] .hero-float-card {
+  border-color: #101510;
+  background: var(--lime);
+  color: #101510;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme='dark'] .hero-float-card span {
+  color: #101510;
+}
+
+:root[data-theme='dark'] .hero-float-card--bottom {
+  border-color: #101510;
+  background: var(--orange);
+  color: #101510;
+  box-shadow: 3px 3px 0 var(--lime);
+}
+
+:root[data-theme='dark'] .hero-float-card--bottom span {
+  color: #101510;
+}
+
+/* ───────────── Приборные панели ───────────── */
+
+:root[data-theme='dark'] .viz-panel {
+  border-color: rgba(238, 242, 233, 0.15);
+}
+
+/* ───────────── Модальные окна ───────────── */
+
+:root[data-theme='dark'] .modal-backdrop {
+  background: rgba(3, 7, 5, 0.73);
+}
+
+:root[data-theme='dark'] .modal-panel {
+  border-color: rgba(238, 242, 233, 0.2);
+  background: #0d1511;
+  color: var(--ink);
+  box-shadow:
+    9px 9px 0 rgba(88, 109, 255, 0.45),
+    0 32px 90px rgba(0, 0, 0, 0.62);
+}
+
+:root[data-theme='dark'] .modal-close {
+  border-color: rgba(238, 242, 233, 0.25);
+}
+
+:root[data-theme='dark'] .modal-close:hover {
+  background: var(--ink);
+  color: #101510;
+}
+
+:root[data-theme='dark'] .modal-foot {
+  background: rgba(255, 255, 255, 0.028);
+}
+
+:root[data-theme='dark'] .overview-body {
+  background:
+    linear-gradient(rgba(238, 242, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 242, 233, 0.03) 1px, transparent 1px),
+    #0b120f;
+  background-size: 48px 48px;
+  scrollbar-color: rgba(238, 242, 233, 0.24) transparent;
+}
+
+:root[data-theme='dark'] .overview-act-index {
+  background: var(--ink);
+  color: #101510;
+}
+
+:root[data-theme='dark'] .overview-card {
+  border-color: rgba(238, 242, 233, 0.13);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .overview-card:hover {
+  border-color: var(--ink);
+  background: var(--paper-bright);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='dark'] .overview-card[aria-current='step'] {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: #101510;
+}
+
+:root[data-theme='dark'] .overview-card[aria-current='step']:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+:root[data-theme='dark'] .overview-card[aria-current='step'] .overview-card-number,
+:root[data-theme='dark'] .overview-card[aria-current='step'] .overview-card-arrow {
+  color: #101510;
+}
+
+:root[data-theme='dark'] .overview-card[aria-current='step'] .overview-card-text span {
+  color: rgba(16, 21, 16, 0.7);
+}
+
+:root[data-theme='dark'] .tab-count {
+  background: rgba(238, 242, 233, 0.09);
+  color: var(--ink-3);
+}
+
+:root[data-theme='dark'] .tab[aria-selected='true'] .tab-count {
+  background: var(--lime);
+  color: #101510;
+}
+
+:root[data-theme='dark'] .glossary-panel {
+  background: #0b120f;
+  scrollbar-color: rgba(238, 242, 233, 0.24) transparent;
+}
+
+:root[data-theme='dark'] .search-field {
+  border-color: rgba(238, 242, 233, 0.18);
+  background: #132019;
+  color: var(--ink-3);
+}
+
+:root[data-theme='dark'] .search-field:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(140, 155, 255, 0.14);
+}
+
+:root[data-theme='dark'] .search-clear {
+  background: rgba(238, 242, 233, 0.085);
+  color: var(--ink-2);
+}
+
+:root[data-theme='dark'] .glossary-card {
+  border-color: rgba(238, 242, 233, 0.115);
+  background: #111c16;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme='dark'] .glossary-card:hover {
+  border-color: rgba(238, 242, 233, 0.3);
+}
+
+:root[data-theme='dark'] .scene-tag {
+  border-color: rgba(238, 242, 233, 0.15);
+}
+
+:root[data-theme='dark'] .sources-disclaimer {
+  border-color: rgba(238, 242, 233, 0.1);
+  background: rgba(238, 242, 233, 0.04);
+}

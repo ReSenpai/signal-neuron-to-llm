@@ -1,0 +1,33 @@
+
+> signal-neuron-to-llm@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <project>
+
+ ✓ tests/lib/embeddings.test.ts (4 tests) 13ms
+ ✓ tests/lib/memory.test.ts (3 tests) 9ms
+ ✓ tests/lib/attention.test.ts (4 tests) 14ms
+ ✓ tests/lib/sampling.test.ts (6 tests) 16ms
+ ✓ tests/content.test.ts (6 tests) 16ms
+ ✓ tests/lib/context.test.ts (3 tests) 10ms
+ ✓ tests/lib/learning.test.ts (3 tests) 9ms
+ ✓ tests/lib/neuron.test.ts (3 tests) 11ms
+ ✓ tests/lib/tokens.test.ts (3 tests) 361ms
+   ✓ реальный BPE-токенизатор o200k_base > разбивает русскую фразу на 10 токенов и собирает её обратно  356ms
+ ✓ tests/theme.test.tsx (3 tests) 622ms
+ ✓ tests/scenes.test.tsx (19 tests) 1704ms
+   ✓ интеграция сцен в презентацию > титул содержит живой интерактивный экран и призыв начать  309ms
+   ✓ интеграция сцен в презентацию > каждая сцена имеет собственный заголовок и элементы управления плеером  455ms
+ ✓ tests/navigation.test.tsx (8 tests) 1937ms
+   ✓ презентационный плеер > открывает титульную сцену с крупным заголовком и счётчиком  311ms
+   ✓ презентационный плеер > листает вперёд и назад, блокируя выход за края  304ms
+   ✓ презентационный плеер > ищет по глоссарию, переходит к сцене термина и закрывается  431ms
+ ✓ tests/labs.test.tsx (15 tests) 2801ms
+   ✓ NeuronLab > пересчитывает выход нейрона при изменении входа и активации  346ms
+
+ Test Files  13 passed (13)
+      Tests  80 passed (80)
+   Start at  01:37:30
+   Duration  7.16s (transform 1.11s, setup 9.54s, collect 3.58s, tests 7.52s, environment 30.38s, prepare 4.05s)
+
