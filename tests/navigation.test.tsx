@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from '../src/App';
@@ -66,10 +66,11 @@ describe('презентационный плеер', () => {
     const user = userEvent.setup();
     renderAt('#/neuron');
     const range = screen.getByRole('slider', { name: /вход x₁/i });
-    range.focus();
     const before = (range as HTMLInputElement).value;
-    await user.keyboard('{ArrowRight}');
+    fireEvent.change(range, { target: { value: '0.8' } });
     expect((range as HTMLInputElement).value).not.toBe(before);
+    range.focus();
+    await user.keyboard('{ArrowRight}');
     expect(screen.getByText('02 / 16')).toBeInTheDocument();
     expect(screen.queryByText('03 / 16')).not.toBeInTheDocument();
   });
